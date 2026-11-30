@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildPrompt,generatePlan} from '../src/ai.mjs';
+const task={title:'Prepare report',priority:'High',status:'To do'};
+test('prompt includes open task and excludes done',()=>{const p=buildPrompt([task,{...task,title:'Finished',status:'Done'}]);assert.ok(p.includes('Prepare report'));assert.ok(!p.includes('Finished'));});
+test('empty workload rejected',()=>assert.throws(()=>buildPrompt([])));
+test('oversized workload rejected',()=>assert.throws(()=>buildPrompt(Array(51).fill(task))));
+test('AI request and result',async()=>{assert.equal(await generatePlan([task],async(url,options)=>{assert.equal(url,'http://localhost:11434/api/generate');assert.equal(JSON.parse(options.body).model,'llama3.2:1b');return {ok:true,json:async()=>({response:'Start with report.'})};}),'Start with report.');});
+test('HTTP failure handled',async()=>assert.rejects(generatePlan([task],async()=>({ok:false,status:404})),/404/));
+test('empty result handled',async()=>assert.rejects(generatePlan([task],async()=>({ok:true,json:async()=>({response:' '})})),/empty/));
