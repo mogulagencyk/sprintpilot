@@ -4,7 +4,7 @@ export function buildPrompt(tasks){
  const open=tasks.filter(t=>t.status!=='Done');
  if(!open.length)throw Error('Add an outstanding task first.');
  if(open.length>10)throw Error('AI plans support up to 10 outstanding tasks.');
- return 'Suggest a short practical work plan for these tasks. Prioritize blockers and important work. Do not invent deadlines. Tasks: '+open.map(t=>JSON.stringify({title:t.title,priority:t.priority,status:t.status})).join(' ');
+ return 'Tasks:\n'+open.map(t=>'- '+t.title+' ('+t.priority+' priority, '+t.status+')').join('\n')+'\nQuestion: What should I do first, and what should I do next? Give practical advice.\nAnswer:';
 }
 async function getGenerator(progress){
  if(!generatorPromise)generatorPromise=(async()=>{
@@ -18,8 +18,15 @@ export async function generatePlan(tasks,{loadModel=getGenerator,onProgress=()=>
  const prompt=buildPrompt(tasks);
  const generator=await loadModel(onProgress);
  onProgress({status:'generating'});
- const result=await generator(prompt,{max_new_tokens:100,do_sample:false,truncation:true});
- const plan=result?.[0]?.generated_text;
- if(typeof plan!=='string'||!plan.trim())throw Error('The model returned an empty plan.');
- return plan.trim();
+ const options={max_new_tokens:100,min_new_tokens:12,do_sample:false,truncation:true,repetition_penalty:1.15};
+ const read=result=>typeof result?.[0]?.generated_text==='string'?result[0].generated_text.trim():'';
+ let plan=read(await generator(prompt,options));
+ if(!plan){
+  onProgress({status:'retrying'});
+  const open=tasks.filter(t=>t.status!=='Done');
+  const shortPrompt='Give one practical next step for this work: '+open.map(t=>t.title+' ('+t.status+', '+t.priority+')').join('; ')+'. Advice:';
+  plan=read(await generator(shortPrompt,{...options,min_new_tokens:5,do_sample:true,temperature:0.8,top_k:30}));
+ }
+ if(!plan)throw Error('AI produced no readable text after two attempts. Try shorter task names or fewer tasks.');
+ return plan;
 }
