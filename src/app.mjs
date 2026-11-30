@@ -24,7 +24,7 @@ $('demo').addEventListener('click',()=>{if(tasks.length&&!confirm('Replace curre
 render();
 $('generateAI').addEventListener('click',async()=>{
  const button=$('generateAI');button.disabled=true;$('aiPlan').textContent='';$('aiStatus').textContent='Generating plan from current tasks…';
- try{$('aiPlan').textContent=await generatePlan(tasks,{onProgress:p=>{$('aiStatus').textContent=p.status==='retrying'?'Model returned no text; retrying…':p.status==='generating'?'Generating AI plan…':p.status==='progress'?'Downloading model: '+Math.round(p.progress??0)+'% (current file)':'Preparing browser AI model…';}});$('aiStatus').textContent='AI-generated draft based on tasks at request time. Review before acting.';}
+ try{$('aiPlan').textContent=await generatePlan(tasks,{onProgress:p=>{$('aiStatus').textContent=p.status==='analyzing'?'Analyzing task '+p.current+' of '+p.total+'…':p.status==='generating'?'Generating AI plan…':p.status==='progress'?'Downloading model: '+Math.round(p.progress??0)+'% (current file)':'Preparing browser AI model…';}});$('aiStatus').textContent='AI-classified tasks with priority rules and suggested next steps. Review before acting.';}
  catch(err){$('aiStatus').textContent='Unable to generate plan: '+err.message+' See README for troubleshooting. Rule-based recommendations remain available.';}
  finally{button.disabled=false;}
 });
