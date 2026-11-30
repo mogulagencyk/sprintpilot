@@ -2,14 +2,14 @@
 ## Problem statement
 Managing tasks manually makes priorities and blockers difficult to track.
 ## Objectives
-Create a simple task manager that tracks progress, generates contextual AI action plans, recommends next steps and demonstrates AI-assisted development.
+Create a simple task manager that tracks progress, generates contextual AI plans and demonstrates AI-assisted development.
 ## Functional requirements
-Add, edit, delete and update tasks; display metrics; suggest next steps; save tasks locally. See [requirements](../requirements.md).
+CRUD, status metrics, basic recommendations, local saving and browser AI plans. See [requirements](../requirements.md).
 ## System features
-Single dashboard, task list, progress counts, recommendations, local AI action plans and sample tasks.
+Single dashboard, progress counts, task list, sample tasks, rule-based suggestions and AI action plans.
 ## Software design
-Browser UI → controller → validation and recommendation functions → browser localStorage. Each task has an ID, name, priority and status. Basic dashboard requires no backend or account. AI flow: browser controller → prompt builder → local Ollama HTTP API → Llama 3.2 1B → plain-text action plan. Model failures leave the basic dashboard available.
+GitHub Pages serves the static interface. Browser controller → task validation and localStorage; AI button → prompt builder → Transformers.js/ONNX Runtime (WASM) → quantized FLAN-T5 → plain-text generated plan. Library and model assets are downloaded from external hosts; inference happens locally. No backend needed.
 ## Technology stack
-HTML, CSS, JavaScript, localStorage, Node.js test runner, Git/GitHub, ChatGPT, Ollama and Llama 3.2 1B.
+HTML, CSS, JavaScript, localStorage, Transformers.js 3.8.1, Xenova/flan-t5-small, GitHub Pages, GitHub Actions, Node.js test runner and ChatGPT.
 ## Development timeline (proposed)
-Day 1: requirements and design. Day 2: task logic and UI. Day 3: recommendations and storage. Day 4: AI integration, testing, documentation and demonstration. Proposed schedule, not actual elapsed time.
+Day 1: requirements/design. Day 2: core logic and UI. Day 3: storage and recommendations. Day 4: AI integration, tests and documentation. Final milestone: browser-only deployment, live validation and screenshots. Proposed schedule, not actual elapsed time.
