@@ -8,11 +8,9 @@ Tool: ChatGPT. Actual interactions below; student review must be recorded honest
 | finish the github part | Inspected repository access and provided repository setup | Created repository | New repository made available |
 | created | Published application and documentation in separate commits | Student review pending | Source files committed to GitHub |
 
-## Remaining actual interactions needed
-At least five more genuine AI interactions are needed to reach ten. Suggested prompts (not completed interactions):
-1. Review requirements against the rubric.
-2. Review task validation and edge cases.
-3. Explain recommendation logic and local storage.
-4. Review test coverage and accessibility.
-5. Review the final demonstration and README.
-Record the actual response, student modifications or acceptance, and implementation outcome for each.
+| does this capturing all the requirments the project calls for | Compared deliverables against the assignment and identified missing screenshots, verification and log entries | Asked how the app qualifies as AI | Identified runtime AI ambiguity |
+| how is this an ai project | Distinguished deterministic logic from model inference; proposed a genuine action-plan feature | Requested enhancement | Selected an integrated model rather than rules alone |
+| nhance the existing application and update its documentation. | Added local Ollama integration, UI, mock tests and revised documentation | Student review pending | Model integration committed; live inference verification pending |
+
+## Remaining interactions
+Eight actual interactions are recorded. At least two more are required. Record genuine student prompts and responses, refinements and outcomes; do not count suggested prompts as completed.
