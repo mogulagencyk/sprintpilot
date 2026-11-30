@@ -7,6 +7,8 @@ No application installation, API key, paid AI credits or backend is required for
 Use a current Chrome or Edge browser with internet access. The first AI request downloads the library and quantized model weights from jsDelivr and Hugging Face. Downloads may be substantial; subsequent use may benefit from browser caching. Basic task management works even if model loading fails.
 ## Usage
 Open the site, load sample tasks or add your own, change status or edit/delete tasks, and review progress. Click Generate AI action plan for up to 10 outstanding tasks. Wait for the model download and inference, then review the generated text. Task text is processed locally by the model; external hosts serve library and model files. Do not enter confidential data. AI output can be inaccurate or simplistic.
+## Troubleshooting
+If the model returns no text, SprintPilot now requests a minimum generation length and retries using a shorter prompt. If both attempts fail, reduce the number or length of tasks and reload the page. Rule-based suggestions remain separate from AI output. Live verification of this fix is pending.
 ## Screenshots
 Pending actual browser verification: capture the dashboard and generated AI output and add them here.
 ## Technologies used
@@ -14,7 +16,7 @@ HTML, CSS, JavaScript modules, localStorage, Transformers.js 3.8.1, ONNX Runtime
 Model: https://huggingface.co/Xenova/flan-t5-small
 Library: https://huggingface.co/docs/transformers.js/v3.8.1/en/index
 ## Testing
-GitHub Actions runs `node --test tests/*.test.mjs` when configured. The suite includes 12 core tests and six mocked AI tests; a successful CI run does not establish live inference. See [testing checklist](docs/testing.md).
+GitHub Actions runs `node --test tests/*.test.mjs` when configured. The suite includes 12 core tests and seven mocked AI tests; a successful CI run does not establish live inference. See [testing checklist](docs/testing.md).
 ## Future enhancements
 Due dates, search, larger models, improved AI output quality.
 ## Documentation
