@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {validateTask,metrics} from '../src/model.mjs';import {recommend} from '../src/insights.mjs';import {load,save} from '../src/storage.mjs';
+const t={id:'1',title:'Test task',priority:'High',status:'To do'};
+test('trim task name',()=>assert.equal(validateTask({...t,title:' Test '}).title,'Test'));
+test('reject empty name',()=>assert.throws(()=>validateTask({...t,title:' '})));
+test('reject long name',()=>assert.throws(()=>validateTask({...t,title:'x'.repeat(121)})));
+test('reject invalid status',()=>assert.throws(()=>validateTask({...t,status:'Unknown'})));
+test('reject invalid priority',()=>assert.throws(()=>validateTask({...t,priority:'Urgent'})));
+test('empty metrics',()=>assert.deepEqual(metrics([]),{total:0,done:0,outstanding:0}));
+test('count completed tasks',()=>assert.deepEqual(metrics([t,{...t,status:'Done'}]),{total:2,done:1,outstanding:1}));
+test('blocked ranks before high',()=>assert.equal(recommend([t,{...t,title:'Blocked task',status:'Blocked',priority:'Low'}])[0].title,'Blocked task'));
+test('ignore completed',()=>assert.deepEqual(recommend([{...t,status:'Done'}]),[]));
+test('limit recommendations to three',()=>assert.equal(recommend([t,t,t,t]).length,3));
+test('storage roundtrip',()=>{let raw;const s={getItem:()=>raw,setItem:(k,v)=>raw=v};save(s,[t]);assert.deepEqual(load(s),[t]);});
+test('corrupted storage rejected',()=>assert.throws(()=>load({getItem:()=>'{broken'})));
