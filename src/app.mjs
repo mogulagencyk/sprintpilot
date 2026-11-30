@@ -1,6 +1,7 @@
 import {validateTask,metrics,statuses} from './model.mjs';
 import {recommend} from './insights.mjs';
 import {load,save} from './storage.mjs';
+import {generatePlan} from './ai.mjs';
 import {sample} from './sample.mjs';
 const $=id=>document.getElementById(id);
 const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
@@ -21,3 +22,9 @@ $('taskForm').addEventListener('submit',e=>{e.preventDefault();try{const task={.
 $('cancel').addEventListener('click',reset);
 $('demo').addEventListener('click',()=>{if(tasks.length&&!confirm('Replace current tasks with sample tasks?'))return;tasks=structuredClone(sample);reset();persist();render();});
 render();
+$('generateAI').addEventListener('click',async()=>{
+ const button=$('generateAI');button.disabled=true;$('aiPlan').textContent='';$('aiStatus').textContent='Generating plan from current tasks…';
+ try{$('aiPlan').textContent=await generatePlan(tasks);$('aiStatus').textContent='AI-generated draft based on tasks at request time. Review before acting.';}
+ catch(err){$('aiStatus').textContent='Unable to generate plan: '+err.message+' See README for Ollama setup. Rule-based recommendations remain available.';}
+ finally{button.disabled=false;}
+});
