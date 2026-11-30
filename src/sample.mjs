@@ -1,0 +1,1 @@
+export const sample=[{id:'1',title:'Prepare sprint review',priority:'High',status:'To do'},{id:'2',title:'Resolve test environment access',priority:'High',status:'Blocked'},{id:'3',title:'Update project documentation',priority:'Medium',status:'Done'}];
