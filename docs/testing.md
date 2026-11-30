@@ -1,15 +1,11 @@
 # Testing
-## Automated results
-The local project passed 12 tests using node --test tests/core.test.mjs. Covers validation, metrics, recommendation ranking, completed-task exclusion, recommendation count, storage roundtrip and corrupt data. Re-run after publishing.
-## AI integration tests
-Six additional mocked tests cover task filtering, empty and oversized workloads, request construction, HTTP failure and empty responses. Execute with `node --test tests/*.test.mjs`. Mocked tests do not verify actual model inference.
-## Manual acceptance checklist (pending)
-- [ ] Add a task, edit its title, delete it; reject whitespace-only names.
-- [ ] Change a task to Done and verify counts update.
-- [ ] Load sample tasks; confirm blocked tasks appear first.
-- [ ] Refresh to verify changes persist; verify sample replacement requires confirmation.
-- [ ] Resize to mobile width and verify controls.
-- [ ] With Ollama and the model running, generate a plan from sample tasks and inspect the output for relevance.
-- [ ] Stop Ollama and verify a clear error and continued rule-based functionality.
-- [ ] Capture screenshot for README.
-Local browser navigation was blocked in the development environment. No manual tests are claimed as passed.
+## Automated tests
+Run node --test tests/*.test.mjs. Twelve core tests cover validation, metrics, ranking and persistence. Six mocked AI tests cover prompt filtering, empty and oversized workloads, successful generation, model-load errors and empty responses. GitHub Actions workflow runs the suite if enabled. Previous core version passed 12 local tests; new CI results must be checked.
+## Manual acceptance (pending)
+- [ ] Open deployed site in current Chrome/Edge; add, edit, delete tasks and reject whitespace-only names.
+- [ ] Complete a task and verify metrics; refresh and verify local saving.
+- [ ] Load sample tasks and verify blocked-first recommendations.
+- [ ] Click Generate AI action plan; observe download and actual generated output; assess relevance.
+- [ ] Simulate a failed model download and verify error and usable task dashboard.
+- [ ] Check mobile layout and capture screenshots of dashboard and actual AI output.
+Mocked inference tests do not prove live model generation. Browser verification remains pending.
