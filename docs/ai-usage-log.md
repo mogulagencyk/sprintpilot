@@ -12,5 +12,7 @@ Tool: ChatGPT. Actual interactions below; student review must be recorded honest
 | how is this an ai project | Distinguished deterministic logic from model inference; proposed a genuine action-plan feature | Requested enhancement | Selected an integrated model rather than rules alone |
 | nhance the existing application and update its documentation. | Added local Ollama integration, UI, mock tests and revised documentation | Student review pending | Model integration committed; live inference verification pending |
 
-## Remaining interactions
-Eight actual interactions are recorded. At least two more are required. Record genuine student prompts and responses, refinements and outcomes; do not count suggested prompts as completed.
+| is there a way to do everything in git, or does the professor say tje ai part doesnt have to be running | Compared rubric with static hosting and proposed browser inference | Approved browser-only route | Architecture changed to eliminate local AI server |
+| lets go that route | Implemented Transformers.js with FLAN-T5, updated tests and documentation | Student verification pending | Browser AI code published; real inference and deployment verification pending |
+
+Ten actual conversation interactions are documented, including the initial assignment upload. Nine are explicit text prompts; for a conservative interpretation of the minimum, record one more substantive text prompt. Responses are summarized; student review and actual test outcomes should be added after verification.
