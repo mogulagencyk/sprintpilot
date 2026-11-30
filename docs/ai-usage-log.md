@@ -14,5 +14,6 @@ Tool: ChatGPT. Actual interactions below; student review must be recorded honest
 
 | is there a way to do everything in git, or does the professor say tje ai part doesnt have to be running | Compared rubric with static hosting and proposed browser inference | Approved browser-only route | Architecture changed to eliminate local AI server |
 | lets go that route | Implemented Transformers.js with FLAN-T5, updated tests and documentation | Student verification pending | Browser AI code published; real inference and deployment verification pending |
+| Unable to generate plan: The model returned an empty plan. Check internet access and browser compatibility; see README. Rule-based recommendations remain available. | Diagnosed empty inference output, simplified the prompt, added minimum generation length and retry, and added a regression test | Student supplied the actual runtime error; retest pending | Debugging changes committed; live verification pending |
 
-Ten actual conversation interactions are documented, including the initial assignment upload. Nine are explicit text prompts; for a conservative interpretation of the minimum, record one more substantive text prompt. Responses are summarized; student review and actual test outcomes should be added after verification.
+Eleven actual conversation interactions are recorded including the initial assignment upload; ten are text inputs. Responses are summarized; student review and actual test outcomes should be added after verification.
